@@ -1,0 +1,152 @@
+/* Additional Custom Styles for CPUT SmartSchedule */
+
+/* Status Colors */
+.border-status-current { border-color: #10B981; }
+.border-status-upcoming { border-color: #3B82F6; }
+.border-status-completed { border-color: #6B7280; }
+
+.bg-status-current { background-color: #10B981; }
+.bg-status-upcoming { background-color: #3B82F6; }
+.bg-status-completed { background-color: #6B7280; }
+
+.text-status-current { color: #10B981; }
+.text-status-upcoming { color: #3B82F6; }
+.text-status-completed { color: #6B7280; }
+
+.bg-status-current\/10 { background-color: rgba(16, 185, 129, 0.1); }
+.bg-status-upcoming\/10 { background-color: rgba(59, 130, 246, 0.1); }
+.bg-status-completed\/10 { background-color: rgba(107, 114, 128, 0.1); }
+
+/* Animation Classes */
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Shake Animation */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.shake {
+  animation: shake 0.5s ease;
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(90deg, #003366, #00509E, #FFD700);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Card Hover Effects */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Loading Dots */
+.loading-dots {
+  display: inline-flex;
+  align-items: center;
+}
+
+.loading-dots span {
+  animation: loadingDots 1.4s infinite ease-in-out both;
+  background-color: currentColor;
+  border-radius: 50%;
+  display: inline-block;
+  height: 6px;
+  width: 6px;
+  margin: 0 2px;
+}
+
+.loading-dots span:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.loading-dots span:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes loadingDots {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 640px) {
+  .glass {
+    border-radius: 0;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .glass {
+    background: rgba(30, 41, 59, 0.95);
+  }
+  
+  .neumorphism {
+    background: #1e293b;
+    box-shadow: 10px 10px 30px #0f172a, -10px -10px 30px #334155;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .glass, .neumorphism {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+  
+  #login-screen, .nav-btn, button {
+    display: none !important;
+  }
+}
